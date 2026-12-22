@@ -1,4 +1,4 @@
-FROM python:3.13.3-alpine3.20 AS builder
+FROM python:3.14-alpine3.25 AS builder
 
 ADD . /work
 WORKDIR /work
@@ -8,10 +8,9 @@ RUN set -eux \
   && apk add musl-dev gcc \
   && pip install virtualenv \
   && virtualenv /opt/virtualenv \
-  && /opt/virtualenv/bin/pip install -r requirements.txt \
-  && /opt/virtualenv/bin/pip install -r requirements.gps.txt
+  && /opt/virtualenv/bin/pip install -r requirements.txt
 
-FROM python:3.13.3-alpine3.20
+FROM python:3.14-alpine3.25
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
