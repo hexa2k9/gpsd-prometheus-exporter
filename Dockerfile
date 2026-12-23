@@ -1,4 +1,4 @@
-FROM python:3.14-alpine3.25 AS builder
+FROM python:3.15-alpine3.25 AS builder
 
 ADD . /work
 WORKDIR /work
@@ -11,7 +11,7 @@ RUN set -eux \
   && /opt/virtualenv/bin/pip install -r requirements.txt \
   && /opt/virtualenv/bin/python -c "import gps"
 
-FROM python:3.14-alpine3.25
+FROM python:3.15-alpine3.25
 
 ENV PYTHONUNBUFFERED=1
 ENV PYTHONDONTWRITEBYTECODE=1
