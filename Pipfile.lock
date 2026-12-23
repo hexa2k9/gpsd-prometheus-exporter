@@ -1,7 +1,7 @@
 {
     "_meta": {
         "hash": {
-            "sha256": "c3b48562df5b71cb2c3944bbd5d37d0c628201aa5e035ab5bbc9d5cb24b05fd0"
+            "sha256": "87f967dde20e01f20bd9195c2ff9650dd2a1a1b5b3cc471d69c92a3e949e2de4"
         },
         "pipfile-spec": 6,
         "requires": {
@@ -16,6 +16,14 @@
         ]
     },
     "default": {
+        "gpsd": {
+            "hashes": [
+                "sha256:41face4bb2f08a52fb3d353ab52b7c968c2d7fba5cd3059f9ca3850ba4c4864d",
+                "sha256:60ad0f96e88af562cccd251b2de9a55999b102da2202ffff2ffdfcc13b006f46"
+            ],
+            "index": "pypi",
+            "version": "==3.27.5.0.480"
+        },
         "prometheus-client": {
             "hashes": [
                 "sha256:1698cdc725dec6256cc9e7080217907ac8dd6cc7fa580eefd11af72c9db10b78",

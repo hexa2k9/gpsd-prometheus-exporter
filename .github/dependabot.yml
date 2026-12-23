@@ -32,6 +32,10 @@ updates:
       python-major:
         patterns: ["*"]
         update-types: ["major"]
+    ignore:
+      # Broken release on PyPI (SyntaxError on import)
+      - dependency-name: "gpsd"
+        versions: ["3.28"]
     assignees:
       - "hexa2k9"
 

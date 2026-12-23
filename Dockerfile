@@ -8,7 +8,8 @@ RUN set -eux \
   && apk add musl-dev gcc \
   && pip install virtualenv \
   && virtualenv /opt/virtualenv \
-  && /opt/virtualenv/bin/pip install -r requirements.txt
+  && /opt/virtualenv/bin/pip install -r requirements.txt \
+  && /opt/virtualenv/bin/python -c "import gps"
 
 FROM python:3.14-alpine3.25
 

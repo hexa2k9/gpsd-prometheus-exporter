@@ -4,6 +4,8 @@ verify_ssl = true
 name = "pypi"
 
 [packages]
+# 3.28 on PyPI is broken (SyntaxError on import)
+gpsd = "==3.27.5.0.480"
 prometheus-client = "*"
 
 [dev-packages]
