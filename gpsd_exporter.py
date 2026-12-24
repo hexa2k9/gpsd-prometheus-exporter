@@ -49,7 +49,6 @@ __updated__ = "2023-09-04"
 
 DEBUG = 1
 TESTRUN = 0
-PROFILE = 0
 GPSD_PORT = 2947
 EXPORTER_PORT = 9015
 DEFAULT_HOST = "localhost"
@@ -58,27 +57,11 @@ USEC = 1000000
 MSEC = 1000
 
 
-class DepencendyError(Exception):
-    pass
-
-
 class CLIError(Exception):
     """Generic exception to raise and log different fatal errors."""
 
     def __init__(self, msg):
         super(CLIError).__init__(type(self))
-        self.msg = "E: %s" % msg
-
-    def __str__(self):
-        return self.msg
-
-    def __unicode__(self):
-        return self.msg
-
-
-class ModuleDepencendyError(ModuleNotFoundError):
-    def __init__(self, msg):
-        super(ModuleDepencendyError).__init__(type(self))
         self.msg = "E: %s" % msg
 
     def __str__(self):
@@ -776,8 +759,6 @@ def add_sat_stats(satellites):
 
         ts = time.time()
         ts_new = int(ts)
-
-        # print (f'ts {ts} ts_new {ts_new}' )
 
         sat_queue.put({"sat": sat, "ts": ts})
 
